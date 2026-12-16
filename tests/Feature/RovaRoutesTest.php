@@ -1,0 +1,148 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\AppointmentSlot;
+use App\Models\Lead;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class RovaRoutesTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->seed();
+    }
+
+    public function test_all_pages_render_successfully(): void
+    {
+        foreach (['/', '/how-it-works', '/solution', '/case-study', '/benefits', '/pricing', '/contact'] as $uri) {
+            $response = $this->get($uri);
+            $response->assertStatus(200);
+            $response->assertSee('Rova');
+            $response->assertSee('id="mobile-nav"', false);
+        }
+    }
+
+    public function test_booking_a_slot_hides_it_from_available_slots_and_prevents_double_booking(): void
+    {
+        $slot = AppointmentSlot::available()->firstOrFail();
+
+        $this->get('/slots')
+            ->assertStatus(200)
+            ->assertJsonFragment(['id' => $slot->id, 'label' => $slot->label]);
+
+        $bookResponse = $this->postJson('/book-call', [
+            'slot_id' => $slot->id,
+            'name' => 'Prince Wani',
+            'email' => 'prince@pearlcon.co.uk',
+            'phone' => '+44 7879 175585',
+            'company' => 'Pearlcon Ltd',
+            'plan' => 'Gold Package',
+        ]);
+
+        $bookResponse->assertStatus(200)
+            ->assertJson(['ok' => true])
+            ->assertJsonMissing(['id' => $slot->id]);
+
+        $this->assertDatabaseHas('appointment_slots', [
+            'id' => $slot->id,
+            'is_booked' => true,
+        ]);
+
+        $this->assertDatabaseHas('bookings', [
+            'appointment_slot_id' => $slot->id,
+            'email' => 'prince@pearlcon.co.uk',
+            'status' => 'scheduled',
+        ]);
+
+        // Second booking on same slot must fail with 409
+        $this->postJson('/book-call', [
+            'slot_id' => $slot->id,
+            'name' => 'Another Person',
+            'email' => 'other@example.com',
+        ])->assertStatus(409);
+
+        // Booked slot must not appear in GET /slots
+        $this->get('/slots')
+            ->assertStatus(200)
+            ->assertJsonMissing(['id' => $slot->id]);
+    }
+
+    public function test_contact_form_captures_lead_and_session_details(): void
+    {
+        $this->get('/?utm_source=linkedin&utm_medium=social&utm_campaign=q4');
+
+        $response = $this->post('/contact', [
+            'fullName' => 'Prince Wani',
+            'workEmail' => 'prince@pearlcon.co.uk',
+            'companyName' => 'Pearlcon Ltd',
+            'phoneNumber' => '+44 7879 175585',
+            'targetIcp' => 'UK B2B SaaS Directors',
+            'trackFocus' => 'all',
+            'message' => 'Looking for 15+ booked calls/month.',
+        ]);
+
+        $response->assertRedirect();
+        $response->assertSessionHas('contact_success');
+
+        $this->assertDatabaseHas('leads', [
+            'work_email' => 'prince@pearlcon.co.uk',
+            'status' => 'new',
+            'utm_source' => 'linkedin',
+            'utm_medium' => 'social',
+            'utm_campaign' => 'q4',
+        ]);
+    }
+
+    public function test_admin_panel_requires_auth_and_manages_slots_and_leads(): void
+    {
+        $this->get('/admin')->assertRedirect('/admin/login');
+
+        $admin = User::where('email', 'admin@rova.nexteck.uk')->firstOrFail();
+
+        $this->actingAs($admin)
+            ->get('/admin')
+            ->assertStatus(200)
+            ->assertSee('Operations Dashboard');
+
+        $this->actingAs($admin)
+            ->post('/admin/slots', [
+                'label' => 'Wednesday · 5:00 PM',
+                'slot_time' => '5:00 PM',
+            ])
+            ->assertRedirect();
+
+        $this->assertDatabaseHas('appointment_slots', [
+            'label' => 'Wednesday · 5:00 PM',
+            'is_booked' => false,
+            'is_active' => true,
+        ]);
+
+        $lead = Lead::create([
+            'full_name' => 'Test Lead',
+            'work_email' => 'lead@example.com',
+            'company_name' => 'Acme Ltd',
+            'target_icp' => 'UK Manufacturing',
+            'track_focus' => 'track1',
+            'status' => 'new',
+        ]);
+
+        $this->actingAs($admin)
+            ->patch("/admin/leads/{$lead->id}", [
+                'status' => 'qualified',
+                'admin_notes' => 'Strong ICP fit',
+            ])
+            ->assertRedirect();
+
+        $this->assertDatabaseHas('leads', [
+            'id' => $lead->id,
+            'status' => 'qualified',
+            'admin_notes' => 'Strong ICP fit',
+        ]);
+    }
+}

@@ -1,0 +1,41 @@
+<?php
+
+use App\Http\Controllers\Admin\AdminAuthController;
+use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\BookingController;
+use App\Http\Controllers\ContactController;
+use App\Http\Controllers\PageController;
+use Illuminate\Support\Facades\Route;
+
+// Public Website Routes
+Route::get('/', [PageController::class, 'home'])->name('home');
+Route::get('/how-it-works', [PageController::class, 'howItWorks'])->name('how-it-works');
+Route::get('/solution', [PageController::class, 'solution'])->name('solution');
+Route::get('/case-study', [PageController::class, 'caseStudy'])->name('case-study');
+Route::get('/benefits', [PageController::class, 'benefits'])->name('benefits');
+Route::get('/pricing', [PageController::class, 'pricing'])->name('pricing');
+Route::get('/contact', [PageController::class, 'contact'])->name('contact');
+
+// Public Lead & Booking Endpoints
+Route::post('/contact', [ContactController::class, 'submit'])->name('contact.submit');
+Route::get('/slots', [BookingController::class, 'availableSlots'])->name('slots.available');
+Route::post('/book-call', [BookingController::class, 'store'])->name('booking.store');
+
+// Admin Authentication
+Route::get('/admin/login', [AdminAuthController::class, 'showLogin'])->name('admin.login');
+Route::post('/admin/login', [AdminAuthController::class, 'login'])->name('admin.login.post');
+Route::post('/admin/logout', [AdminAuthController::class, 'logout'])->name('admin.logout');
+
+// Protected Admin Panel
+Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', [AdminController::class, 'dashboard'])->name('dashboard');
+    Route::get('/leads', [AdminController::class, 'leads'])->name('leads');
+    Route::patch('/leads/{lead}', [AdminController::class, 'updateLead'])->name('leads.update');
+    Route::patch('/bookings/{booking}', [AdminController::class, 'updateBooking'])->name('bookings.update');
+
+    Route::get('/slots', [AdminController::class, 'slots'])->name('slots');
+    Route::post('/slots', [AdminController::class, 'storeSlot'])->name('slots.store');
+    Route::patch('/slots/{slot}/toggle', [AdminController::class, 'toggleSlot'])->name('slots.toggle');
+    Route::patch('/slots/{slot}/release', [AdminController::class, 'releaseSlot'])->name('slots.release');
+    Route::delete('/slots/{slot}', [AdminController::class, 'destroySlot'])->name('slots.destroy');
+});
