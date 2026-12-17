@@ -172,6 +172,11 @@ class RovaRoutesTest extends TestCase
         $slotRes = $this->postJson('/ai-chat', ['message' => 'Which slots are available?'])
             ->assertStatus(200);
         $this->assertStringContainsString($slot->label, (string) $slotRes->json('reply'));
+
+        $contactRes = $this->postJson('/ai-chat', ['message' => 'how can i contact owner'])
+            ->assertStatus(200);
+        $this->assertStringContainsString('sales@thenexteck.com', (string) $contactRes->json('reply'));
+        $this->assertStringContainsString('+44-7879 175585', (string) $contactRes->json('reply'));
     }
 
     public function test_seo_sitemap_llms_and_structured_data_render_properly(): void
