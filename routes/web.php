@@ -65,4 +65,8 @@ Route::get('/migrate', function (Request $request) {
         'migrate' => trim($migrateOutput),
         'seed' => $seedOutput ? trim($seedOutput) : null,
     ]);
-})->name('system.migrate');
+})->withoutMiddleware([
+    \Illuminate\Session\Middleware\StartSession::class,
+    \Illuminate\View\Middleware\ShareErrorsFromSession::class,
+    \App\Http\Middleware\CaptureVisitorSession::class,
+])->name('system.migrate');
