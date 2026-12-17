@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Services\VisitorAnalyticsService;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -20,6 +21,12 @@ class CaptureVisitorSession
                     'utm_campaign' => $request->query('utm_campaign'),
                     'first_seen_at' => now()->toIso8601String(),
                 ]);
+            }
+
+            try {
+                app(VisitorAnalyticsService::class)->recordPageView($request);
+            } catch (\Throwable) {
+                // Never block page rendering if analytics tables are not yet migrated
             }
         }
 

@@ -241,4 +241,31 @@ class RovaRoutesTest extends TestCase
             ->assertStatus(200)
             ->assertSee('/blog/how-smes-book-15-calls-a-month');
     }
+
+    public function test_visitor_analytics_tracks_sessions_page_views_and_admin_dashboard(): void
+    {
+        $this->get('/?utm_source=google&utm_medium=cpc&utm_campaign=uk_leads')->assertStatus(200);
+        $this->get('/pricing')->assertStatus(200);
+        $this->get('/blog')->assertStatus(200);
+
+        $this->assertDatabaseHas('visitor_sessions', [
+            'traffic_channel' => 'Campaign',
+            'utm_source' => 'google',
+            'utm_medium' => 'cpc',
+            'pages_count' => 1,
+        ]);
+
+        $this->assertDatabaseHas('page_views', ['path' => '/']);
+        $this->assertDatabaseHas('page_views', ['path' => '/pricing']);
+        $this->assertDatabaseHas('page_views', ['path' => '/blog']);
+
+        $admin = User::where('email', 'admin@rova.nexteck.uk')->firstOrFail();
+
+        $this->actingAs($admin)
+            ->get('/admin/analytics')
+            ->assertStatus(200)
+            ->assertSee('Visitor &amp; Traffic Analytics', false)
+            ->assertSee('/pricing')
+            ->assertSee('/blog');
+    }
 }

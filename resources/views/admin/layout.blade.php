@@ -63,6 +63,7 @@
           <a href="{{ route('admin.leads') }}" class="{{ request()->routeIs('admin.leads') ? 'text-light-primary border-b-2 border-light-primary pb-0.5' : 'text-light-on-surface-variant hover:text-light-on-surface' }}">Leads &amp; Bookings</a>
           <a href="{{ route('admin.slots') }}" class="{{ request()->routeIs('admin.slots') ? 'text-light-primary border-b-2 border-light-primary pb-0.5' : 'text-light-on-surface-variant hover:text-light-on-surface' }}">Slot Manager</a>
           <a href="{{ route('admin.blogs.index') }}" class="{{ request()->routeIs('admin.blogs.*') ? 'text-light-primary border-b-2 border-light-primary pb-0.5' : 'text-light-on-surface-variant hover:text-light-on-surface' }}">Blogs</a>
+          <a href="{{ route('admin.analytics') }}" class="{{ request()->routeIs('admin.analytics') ? 'text-light-primary border-b-2 border-light-primary pb-0.5' : 'text-light-on-surface-variant hover:text-light-on-surface' }}">Analytics</a>
         </nav>
       </div>
 
@@ -79,6 +80,7 @@
       <a href="{{ route('admin.leads') }}" class="{{ request()->routeIs('admin.leads') ? 'text-light-primary' : 'text-light-on-surface-variant' }}">Leads &amp; Bookings</a>
       <a href="{{ route('admin.slots') }}" class="{{ request()->routeIs('admin.slots') ? 'text-light-primary' : 'text-light-on-surface-variant' }}">Slot Manager</a>
       <a href="{{ route('admin.blogs.index') }}" class="{{ request()->routeIs('admin.blogs.*') ? 'text-light-primary' : 'text-light-on-surface-variant' }}">Blogs</a>
+      <a href="{{ route('admin.analytics') }}" class="{{ request()->routeIs('admin.analytics') ? 'text-light-primary' : 'text-light-on-surface-variant' }}">Analytics</a>
     </nav>
   </header>
 

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AdminAnalyticsController;
 use App\Http\Controllers\Admin\AdminAuthController;
 use App\Http\Controllers\Admin\AdminBlogController;
 use App\Http\Controllers\Admin\AdminController;
@@ -54,6 +55,7 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::delete('/slots/{slot}', [AdminController::class, 'destroySlot'])->name('slots.destroy');
 
     Route::resource('blogs', AdminBlogController::class)->except(['show']);
+    Route::get('/analytics', [AdminAnalyticsController::class, 'index'])->name('analytics');
 });
 
 // Shared-hosting migration & seed helper (protected by APP_MIGRATE_KEY)
