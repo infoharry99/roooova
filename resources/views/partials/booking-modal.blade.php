@@ -36,7 +36,7 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
           <label for="booking-phone" class="font-label text-label-md text-light-on-surface block mb-1">Phone (Optional)</label>
-          <input id="booking-phone" type="tel" placeholder="+44 7879 175585" class="w-full px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
+          <input id="booking-phone" type="tel" placeholder="+44 7700 900000" class="w-full px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
         </div>
         <div>
           <label for="booking-company" class="font-label text-label-md text-light-on-surface block mb-1">Company (Optional)</label>

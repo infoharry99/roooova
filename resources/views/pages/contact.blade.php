@@ -73,22 +73,22 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div class="flex flex-col gap-1.5">
                   <label for="full-name" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Full Name</label>
-                  <input id="full-name" name="fullName" type="text" required value="{{ old('fullName') }}" placeholder="Prince Wani" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
+                  <input id="full-name" name="fullName" type="text" required value="{{ old('fullName') }}" placeholder="Your full name" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
                 </div>
                 <div class="flex flex-col gap-1.5">
                   <label for="work-email" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Work Email</label>
-                  <input id="work-email" name="workEmail" type="email" required value="{{ old('workEmail') }}" placeholder="you@company.com" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
+                  <input id="work-email" name="workEmail" type="email" required value="{{ old('workEmail') }}" placeholder="name@company.com" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
                 </div>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div class="flex flex-col gap-1.5">
                   <label for="company-name" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Company Name</label>
-                  <input id="company-name" name="companyName" type="text" required value="{{ old('companyName') }}" placeholder="Pearlcon Ltd" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
+                  <input id="company-name" name="companyName" type="text" required value="{{ old('companyName') }}" placeholder="Your company name" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
                 </div>
                 <div class="flex flex-col gap-1.5">
                   <label for="phone-number" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Phone Number</label>
-                  <input id="phone-number" name="phoneNumber" type="tel" value="{{ old('phoneNumber') }}" placeholder="+44 7879 175585" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
+                  <input id="phone-number" name="phoneNumber" type="tel" value="{{ old('phoneNumber') }}" placeholder="+44 7700 900000" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
                 </div>
               </div>
 
