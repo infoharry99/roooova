@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Blog;
 use Illuminate\Http\Response;
 
 class SeoController extends Controller
@@ -14,11 +15,22 @@ class SeoController extends Controller
             ['loc' => route('how-it-works'), 'priority' => '0.9', 'changefreq' => 'weekly'],
             ['loc' => route('solution'), 'priority' => '0.9', 'changefreq' => 'weekly'],
             ['loc' => route('pricing'), 'priority' => '0.9', 'changefreq' => 'weekly'],
+            ['loc' => route('blog.index'), 'priority' => '0.9', 'changefreq' => 'weekly'],
             ['loc' => route('case-study'), 'priority' => '0.8', 'changefreq' => 'monthly'],
             ['loc' => route('benefits'), 'priority' => '0.8', 'changefreq' => 'monthly'],
             ['loc' => route('contact'), 'priority' => '0.8', 'changefreq' => 'monthly'],
             ['loc' => route('llms.txt'), 'priority' => '0.5', 'changefreq' => 'weekly'],
         ];
+
+        if (\Illuminate\Support\Facades\Schema::hasTable('blogs')) {
+            foreach (Blog::published()->get(['slug', 'updated_at']) as $blog) {
+                $urls[] = [
+                    'loc' => route('blog.show', $blog->slug),
+                    'priority' => '0.7',
+                    'changefreq' => 'monthly',
+                ];
+            }
+        }
 
         $xml = view('seo.sitemap', compact('urls', 'now'))->render();
 

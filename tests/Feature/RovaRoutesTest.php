@@ -209,4 +209,36 @@ class RovaRoutesTest extends TestCase
             ->assertHeader('Content-Type', 'text/plain; charset=utf-8')
             ->assertSee('Silver Package');
     }
+
+    public function test_public_and_admin_blogs_work_end_to_end(): void
+    {
+        $this->get('/blog')
+            ->assertStatus(200)
+            ->assertSee('Why AI + Human Craftsmanship Beats Automated Cold Spam');
+
+        $this->get('/blog/why-ai-human-craftsmanship-beats-cold-spam')
+            ->assertStatus(200)
+            ->assertSee('BlogPosting', false);
+
+        $admin = User::where('email', 'admin@rova.nexteck.uk')->firstOrFail();
+
+        $this->actingAs($admin)
+            ->post('/admin/blogs', [
+                'title' => 'How SMEs Book 15 Calls a Month',
+                'excerpt' => 'Step-by-step outbound + social playbook.',
+                'content' => '<p>Rich formatted <strong>blog content</strong> here.</p>',
+                'author_name' => 'Rova Team',
+                'is_published' => '1',
+            ])
+            ->assertRedirect(route('admin.blogs.index'));
+
+        $this->get('/blog/how-smes-book-15-calls-a-month')
+            ->assertStatus(200)
+            ->assertSee('How SMEs Book 15 Calls a Month')
+            ->assertSee('Rich formatted <strong>blog content</strong> here.', false);
+
+        $this->get('/sitemap.xml')
+            ->assertStatus(200)
+            ->assertSee('/blog/how-smes-book-15-calls-a-month');
+    }
 }

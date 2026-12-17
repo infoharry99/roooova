@@ -13,6 +13,7 @@
       <a href="{{ route('case-study') }}" class="font-label text-label-md {{ request()->routeIs('case-study') ? 'text-light-primary' : 'text-light-on-surface-variant hover:text-light-on-surface' }}" data-design-text-token="label-md">Case Study</a>
       <a href="{{ route('benefits') }}" class="font-label text-label-md {{ request()->routeIs('benefits') ? 'text-light-primary' : 'text-light-on-surface-variant hover:text-light-on-surface' }}" data-design-text-token="label-md">Benefits for SMEs</a>
       <a href="{{ route('pricing') }}" class="font-label text-label-md {{ request()->routeIs('pricing') ? 'text-light-primary' : 'text-light-on-surface-variant hover:text-light-on-surface' }}" data-design-text-token="label-md">Pricing</a>
+      <a href="{{ route('blog.index') }}" class="font-label text-label-md {{ request()->routeIs('blog.*') ? 'text-light-primary' : 'text-light-on-surface-variant hover:text-light-on-surface' }}" data-design-text-token="label-md">Blog</a>
       <a href="{{ route('contact') }}" class="font-label text-label-md {{ request()->routeIs('contact') ? 'text-light-primary' : 'text-light-on-surface-variant hover:text-light-on-surface' }}" data-design-text-token="label-md">Contact</a>
     </nav>
   </div>

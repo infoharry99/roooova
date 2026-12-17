@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\AppointmentSlot;
+use App\Models\Blog;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -36,6 +37,28 @@ class DatabaseSeeder extends Seeder
                     'is_booked' => false,
                 ]));
             }
+        }
+
+        if (Blog::count() === 0) {
+            Blog::create([
+                'title' => 'Why AI + Human Craftsmanship Beats Automated Cold Spam in 2026',
+                'slug' => 'why-ai-human-craftsmanship-beats-cold-spam',
+                'excerpt' => 'How combining 5M+ B2B prospect intelligence with senior human editorial polish doubles executive reply rates.',
+                'content' => '<p>Most B2B teams fail with outbound because they rely 100% on generic AI templates. Decision-makers spot automated spam in seconds.</p><h3>The 2-Layer Rova Approach</h3><p>At Rova, AI handles the heavy lifting—filtering <strong>5M+ B2B records</strong> by business type, location, job role, and company size—while senior human strategists refine every email, landing page CTA, and social post before it goes live.</p><ul><li><strong>Track 1:</strong> Dedicated CTA landing page + Day 3, 7, 15, and 30 email cadence.</li><li><strong>Track 2:</strong> Human-polished Instagram, TikTok, and LinkedIn posts with paid ads only behind proven winners.</li><li><strong>Track 3:</strong> AEO, GEO &amp; SEO so buyers find you on Google, ChatGPT, and Claude.</li></ul>',
+                'author_name' => 'Rova Editorial',
+                'is_published' => true,
+                'published_at' => now()->subDays(2),
+            ]);
+
+            Blog::create([
+                'title' => 'AEO, GEO & SEO: Getting Recommended by ChatGPT, Claude & Google',
+                'slug' => 'aeo-geo-seo-getting-recommended-by-ai-assistants',
+                'excerpt' => 'Modern B2B buyers ask AI assistants before they ever click a search ad. Here is how Track 3 structures your authority.',
+                'content' => '<p>Search behaviour has shifted. Decision-makers now ask <strong>ChatGPT, Claude, and Perplexity</strong> to shortlist vendors before visiting a website.</p><h3>Structuring Your Pages for AI Discovery</h3><p>Rova embeds clean Schema.org JSON-LD, clear problem-solution copy, and verifiable case studies so both traditional search engines and generative AI models cite your business accurately.</p>',
+                'author_name' => 'Rova Editorial',
+                'is_published' => true,
+                'published_at' => now()->subDay(),
+            ]);
         }
     }
 }

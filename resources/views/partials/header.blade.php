@@ -16,6 +16,7 @@
           <a href="{{ route('case-study') }}" class="font-label text-label-lg {{ request()->routeIs('case-study') ? 'text-light-primary border-b-2 border-light-primary pb-1' : 'text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change' }}" data-design-text-token="label-lg">Case Study</a>
           <a href="{{ route('benefits') }}" class="font-label text-label-lg {{ request()->routeIs('benefits') ? 'text-light-primary border-b-2 border-light-primary pb-1' : 'text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change' }}" data-design-text-token="label-lg">Benefits for SMEs</a>
           <a href="{{ route('pricing') }}" class="font-label text-label-lg {{ request()->routeIs('pricing') ? 'text-light-primary border-b-2 border-light-primary pb-1' : 'text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change' }}" data-design-text-token="label-lg">Pricing</a>
+          <a href="{{ route('blog.index') }}" class="font-label text-label-lg {{ request()->routeIs('blog.*') ? 'text-light-primary border-b-2 border-light-primary pb-1' : 'text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change' }}" data-design-text-token="label-lg">Blog</a>
           <a href="{{ route('contact') }}" class="font-label text-label-lg {{ request()->routeIs('contact') ? 'text-light-primary border-b-2 border-light-primary pb-1' : 'text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change' }}" data-design-text-token="label-lg">Contact</a>
     </nav>
 
@@ -38,6 +39,7 @@
         <a href="{{ route('case-study') }}" onclick="toggleMobileNav(false)" class="font-label text-label-lg {{ request()->routeIs('case-study') ? 'text-light-primary font-bold' : 'text-light-on-surface hover:text-light-primary transition-colors' }}" data-design-text-token="label-lg">Case Study</a>
         <a href="{{ route('benefits') }}" onclick="toggleMobileNav(false)" class="font-label text-label-lg {{ request()->routeIs('benefits') ? 'text-light-primary font-bold' : 'text-light-on-surface hover:text-light-primary transition-colors' }}" data-design-text-token="label-lg">Benefits for SMEs</a>
         <a href="{{ route('pricing') }}" onclick="toggleMobileNav(false)" class="font-label text-label-lg {{ request()->routeIs('pricing') ? 'text-light-primary font-bold' : 'text-light-on-surface hover:text-light-primary transition-colors' }}" data-design-text-token="label-lg">Pricing</a>
+        <a href="{{ route('blog.index') }}" onclick="toggleMobileNav(false)" class="font-label text-label-lg {{ request()->routeIs('blog.*') ? 'text-light-primary font-bold' : 'text-light-on-surface hover:text-light-primary transition-colors' }}" data-design-text-token="label-lg">Blog</a>
         <a href="{{ route('contact') }}" onclick="toggleMobileNav(false)" class="font-label text-label-lg {{ request()->routeIs('contact') ? 'text-light-primary font-bold' : 'text-light-on-surface hover:text-light-primary transition-colors' }}" data-design-text-token="label-lg">Contact</a>
   </nav>
 </header>

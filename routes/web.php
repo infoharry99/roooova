@@ -1,7 +1,9 @@
 <?php
 
 use App\Http\Controllers\Admin\AdminAuthController;
+use App\Http\Controllers\Admin\AdminBlogController;
 use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\BlogController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\ChatbotController;
 use App\Http\Controllers\ContactController;
@@ -18,6 +20,8 @@ Route::get('/solution', [PageController::class, 'solution'])->name('solution');
 Route::get('/case-study', [PageController::class, 'caseStudy'])->name('case-study');
 Route::get('/benefits', [PageController::class, 'benefits'])->name('benefits');
 Route::get('/pricing', [PageController::class, 'pricing'])->name('pricing');
+Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
+Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
 Route::get('/contact', [PageController::class, 'contact'])->name('contact');
 
 // SEO, Sitemap & LLM Discovery Routes
@@ -48,6 +52,8 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::patch('/slots/{slot}/toggle', [AdminController::class, 'toggleSlot'])->name('slots.toggle');
     Route::patch('/slots/{slot}/release', [AdminController::class, 'releaseSlot'])->name('slots.release');
     Route::delete('/slots/{slot}', [AdminController::class, 'destroySlot'])->name('slots.destroy');
+
+    Route::resource('blogs', AdminBlogController::class)->except(['show']);
 });
 
 // Shared-hosting migration & seed helper (protected by APP_MIGRATE_KEY)
