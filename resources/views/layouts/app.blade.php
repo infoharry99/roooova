@@ -170,6 +170,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </div>
 
   @include('partials.booking-modal')
+  @include('partials.ai-chatbot')
 
   <!-- Floating WhatsApp Button -->
   <a href="https://wa.me/447879175585?text=Hi%20Rova%20team%2C%20I%27d%20like%20to%20learn%20more%20about%20the%203-Track%20Lead%20Engine." target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp (+44 7879 175585)" title="Chat on WhatsApp" class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-[#25D366] text-white shadow-lg hover:bg-[#1EBE5D] hover:scale-105 transition-all duration-200 flex items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366]">
@@ -346,8 +347,114 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (e.key === 'Escape') {
         toggleMobileNav(false);
         closeBookingModal();
+        toggleRovaChat(false);
       }
     });
+
+    function toggleRovaChat(forceState) {
+      var panel = document.getElementById('rova-ai-panel');
+      var btn = document.getElementById('rova-ai-toggle');
+      if (!panel) return;
+      var willOpen = typeof forceState === 'boolean' ? forceState : panel.hasAttribute('hidden');
+      if (willOpen) {
+        panel.removeAttribute('hidden');
+        if (btn) btn.setAttribute('aria-expanded', 'true');
+        var input = document.getElementById('rova-ai-input');
+        if (input) input.focus();
+      } else {
+        panel.setAttribute('hidden', '');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    function formatBotText(text) {
+      var escaped = text
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+      return escaped
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\n/g, '<br>');
+    }
+
+    function appendRovaMessage(text, isUser, actions) {
+      var box = document.getElementById('rova-ai-messages');
+      if (!box) return;
+      var wrap = document.createElement('div');
+      wrap.className = isUser
+        ? 'self-end max-w-[85%] p-3 rounded-lg bg-light-primary text-light-on-primary text-sm'
+        : 'self-start max-w-[90%] p-3 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm text-light-on-surface flex flex-col gap-2';
+
+      var body = document.createElement('div');
+      if (isUser) body.textContent = text;
+      else body.innerHTML = formatBotText(text);
+      wrap.appendChild(body);
+
+      if (!isUser && Array.isArray(actions) && actions.length > 0) {
+        var row = document.createElement('div');
+        row.className = 'flex flex-wrap gap-1.5 pt-1';
+        actions.forEach(function(act) {
+          if (act.action === 'openBookingModal') {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'px-2.5 py-1 rounded bg-light-primary text-light-on-primary text-xs font-bold hover:bg-light-primary-container';
+            b.textContent = act.label;
+            b.onclick = function() { toggleRovaChat(false); openBookingModal(); };
+            row.appendChild(b);
+          } else if (act.url) {
+            var a = document.createElement('a');
+            a.href = act.url;
+            a.className = 'px-2.5 py-1 rounded bg-light-surface-container-lowest border border-light-outline-variant text-xs font-bold text-light-primary hover:border-light-primary';
+            a.textContent = act.label;
+            row.appendChild(a);
+          }
+        });
+        wrap.appendChild(row);
+      }
+
+      box.appendChild(wrap);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function sendRovaQuick(text) {
+      var input = document.getElementById('rova-ai-input');
+      if (input) input.value = text;
+      submitRovaChat(new Event('submit'));
+    }
+
+    function submitRovaChat(e) {
+      if (e) e.preventDefault();
+      var input = document.getElementById('rova-ai-input');
+      var sendBtn = document.getElementById('rova-ai-send');
+      if (!input) return;
+      var msg = input.value.trim();
+      if (!msg) return;
+
+      appendRovaMessage(msg, true);
+      input.value = '';
+      if (sendBtn) sendBtn.disabled = true;
+
+      var tokenMeta = document.querySelector('meta[name="csrf-token"]');
+      fetch("{{ route('ai.chat') }}", {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+          'X-CSRF-TOKEN': tokenMeta ? tokenMeta.getAttribute('content') : ''
+        },
+        body: JSON.stringify({ message: msg })
+      })
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        appendRovaMessage(data.reply || 'Please ask about Rova pricing, tracks, or slots.', false, data.actions || []);
+      })
+      .catch(function() {
+        appendRovaMessage('Sorry, I could not reach the server. Please try again or contact sales@thenexteck.com.', false);
+      })
+      .finally(function() {
+        if (sendBtn) sendBtn.disabled = false;
+      });
+    }
   </script>
   @stack('scripts')
 </body>

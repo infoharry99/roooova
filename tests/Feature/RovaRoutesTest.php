@@ -155,4 +155,22 @@ class RovaRoutesTest extends TestCase
             ->assertStatus(200)
             ->assertJson(['ok' => true]);
     }
+
+    public function test_ai_chatbot_answers_website_questions_accurately(): void
+    {
+        $res = $this->postJson('/ai-chat', ['message' => 'What is the pricing?'])
+            ->assertStatus(200)
+            ->assertJson(['ok' => true]);
+
+        $reply = (string) $res->json('reply');
+        $this->assertStringContainsString('£299/mo', $reply);
+        $this->assertStringContainsString('£479/mo', $reply);
+        $this->assertStringContainsString('£779/mo', $reply);
+
+        $slot = AppointmentSlot::available()->firstOrFail();
+
+        $slotRes = $this->postJson('/ai-chat', ['message' => 'Which slots are available?'])
+            ->assertStatus(200);
+        $this->assertStringContainsString($slot->label, (string) $slotRes->json('reply'));
+    }
 }
