@@ -2,8 +2,24 @@
 
 @section('title', 'Contact — Rova AI + Human Lead Generation Engine')
 
+@section('meta_description', 'Contact Rova senior AI + human strategists (+44-7879 175585, sales@thenexteck.com) to request your free 5M+ ICP match sample.')
+@section('meta_keywords', 'contact Rova, Rova strategy call, 5M ICP sample, sales@thenexteck.com')
+@push('schema')
+<script type="application/ld+json">
+{
+  "@@context": "https://schema.org",
+  "@@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@@type": "ListItem", "position": 1, "name": "Home", "item": "{{ route('home') }}" },
+    { "@@type": "ListItem", "position": 2, "name": "Contact", "item": "{{ url()->current() }}" }
+  ]
+}
+</script>
+@endpush
+
 @section('content')
 <main id="top" class="flex-1">
+  @include('partials.breadcrumbs', ['current' => 'Contact'])
 
       <!-- Contact Hero + Clear CTA + Form -->
       <section class="py-section-mobile lg:py-section bg-light-surface border-b border-light-outline-variant">

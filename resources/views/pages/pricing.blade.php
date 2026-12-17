@@ -2,6 +2,33 @@
 
 @section('title', 'Rova Pricing — Silver, Gold &amp; Platinum Packages')
 
+@section('meta_description', 'Transparent monthly Rova plans with 40% New Year Discount till 1st Jan: Silver £299/mo, Gold £479/mo, and Platinum £779/mo.')
+@section('meta_keywords', 'Rova pricing, Silver £299, Gold £479, Platinum £779, B2B lead generation packages UK')
+@push('schema')
+<script type="application/ld+json">
+{
+  "@@context": "https://schema.org",
+  "@@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@@type": "ListItem", "position": 1, "name": "Home", "item": "{{ route('home') }}" },
+    { "@@type": "ListItem", "position": 2, "name": "Pricing", "item": "{{ url()->current() }}" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@@context": "https://schema.org",
+  "@@type": "OfferCatalog",
+  "name": "Rova Monthly Lead Generation Packages (40% New Year Discount)",
+  "itemListElement": [
+    { "@@type": "Offer", "name": "Silver Package", "price": "299", "priceCurrency": "GBP", "description": "1,000 verified contacts + 100 business mobile numbers, 4-axis ICP extraction, Tracks 1-3 + Appointment Booking." },
+    { "@@type": "Offer", "name": "Gold Package", "price": "479", "priceCurrency": "GBP", "description": "3,000 verified contacts + 200 business mobile numbers, priority human polish & weekly loop optimization." },
+    { "@@type": "Offer", "name": "Platinum Package", "price": "779", "priceCurrency": "GBP", "description": "5,000 verified contacts + 300 business mobile numbers, dedicated strategist & full AEO/GEO/SEO authority." }
+  ]
+}
+</script>
+@endpush
+
 @section('content')
 <main class="flex-1">
 

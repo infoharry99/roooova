@@ -2,8 +2,24 @@
 
 @section('title', 'Benefits for SMEs — Rova AI + Human Lead Generation Engine')
 
+@section('meta_description', 'Why SMEs choose Rova: zero unreviewed AI spam, lean ad spend on proven organic winners, AI search discovery, and 25-year enterprise AI leadership.')
+@section('meta_keywords', 'Rova benefits for SMEs, brand safe AI marketing, lean ad spend, AI search visibility')
+@push('schema')
+<script type="application/ld+json">
+{
+  "@@context": "https://schema.org",
+  "@@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@@type": "ListItem", "position": 1, "name": "Home", "item": "{{ route('home') }}" },
+    { "@@type": "ListItem", "position": 2, "name": "Benefits for SMEs", "item": "{{ url()->current() }}" }
+  ]
+}
+</script>
+@endpush
+
 @section('content')
 <main id="top" class="flex-1">
+  @include('partials.breadcrumbs', ['current' => 'Benefits for SMEs'])
 
       <!-- SME Trust & Founders Heritage Hero -->
       <section class="py-section-mobile lg:py-section bg-light-surface border-b border-light-outline-variant">

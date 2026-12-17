@@ -2,6 +2,43 @@
 
 @section('title', 'Rova — AI + Human Lead Generation Engine')
 
+@section('meta_description', 'Rova combines 5M+ B2B prospect intelligence and 3-track AI execution with 100% human craftsmanship to book qualified strategy calls on your calendar.')
+@section('meta_keywords', 'Rova, AI lead generation, human craftsmanship, 5M B2B database, 3-track lead engine, AEO, GEO, SEO, SXO')
+@push('schema')
+<script type="application/ld+json">
+{
+  "@@context": "https://schema.org",
+  "@@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@@type": "Question",
+      "name": "How does Rova combine AI and human craftsmanship?",
+      "acceptedAnswer": {
+        "@@type": "Answer",
+        "text": "AI handles 5M+ B2B prospect filtering, landing page builds, 3/7/15/30-day email cadences, social drafts, and AEO/GEO/SEO schema. Senior human strategists validate ICP fit, polish 100% of social posts and copy, and allocate paid ad spend only to proven organic winners."
+      }
+    },
+    {
+      "@@type": "Question",
+      "name": "What is included in Rova's 3-Track Lead Engine?",
+      "acceptedAnswer": {
+        "@@type": "Answer",
+        "text": "Track 1 builds a dedicated CTA landing page with 3/7/15/30-day email follow-ups. Track 2 publishes human-polished Instagram, TikTok, and LinkedIn content and boosts winning posts. Track 3 builds AEO, GEO, and SEO authority so buyers find you on Google, ChatGPT, and Claude."
+      }
+    },
+    {
+      "@@type": "Question",
+      "name": "How much do Rova packages cost?",
+      "acceptedAnswer": {
+        "@@type": "Answer",
+        "text": "With the 40% New Year Discount (valid till 1st Jan), Silver is £299/mo (1,000 contacts + 100 mobiles), Gold is £479/mo (3,000 contacts + 200 mobiles), and Platinum is £779/mo (5,000 contacts + 300 mobiles)."
+      }
+    }
+  ]
+}
+</script>
+@endpush
+
 @section('content')
 <main id="top" class="flex-1">
 

@@ -2,8 +2,37 @@
 
 @section('title', 'How It Works — Rova AI + Human Lead Generation Engine')
 
+@section('meta_description', 'See how Rova extracts ideal buyers from 5M+ B2B records and converts them across 3 human-crafted tracks into booked calendar appointments.')
+@section('meta_keywords', 'how Rova works, 5M ICP extraction, 30-day email cadence, AEO GEO SEO workflow')
+@push('schema')
+<script type="application/ld+json">
+{
+  "@@context": "https://schema.org",
+  "@@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@@type": "ListItem", "position": 1, "name": "Home", "item": "{{ route('home') }}" },
+    { "@@type": "ListItem", "position": 2, "name": "How It Works", "item": "{{ url()->current() }}" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@@context": "https://schema.org",
+  "@@type": "HowTo",
+  "name": "How Rova Turns 5M+ B2B Records into Booked Appointments",
+  "step": [
+    { "@@type": "HowToStep", "position": 1, "name": "4-Axis ICP Extraction", "text": "Filter 5M+ records by business type, location, job position, and company size." },
+    { "@@type": "HowToStep", "position": 2, "name": "Track 1: Landing Page & 30-Day Email", "text": "Launch a dedicated CTA landing page with automated Day 3, 7, 15, and 30 follow-ups." },
+    { "@@type": "HowToStep", "position": 3, "name": "Track 2: Human-Polished Social & Ads", "text": "Polish AI social drafts for IG, TikTok, and LinkedIn and boost proven organic winners." },
+    { "@@type": "HowToStep", "position": 4, "name": "Track 3: AEO, GEO & SEO + Booking", "text": "Index authority for Google, ChatGPT, and Claude and book qualified calls directly." }
+  ]
+}
+</script>
+@endpush
+
 @section('content')
 <main id="top" class="flex-1">
+  @include('partials.breadcrumbs', ['current' => 'How It Works'])
 
       <!-- Page Header: AI Heavy Lifting + Human Craftsmanship -->
       <section class="py-section-mobile lg:py-section bg-light-surface border-b border-light-outline-variant">

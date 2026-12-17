@@ -2,8 +2,24 @@
 
 @section('title', 'Solution — Rova AI + Human Lead Generation Engine')
 
+@section('meta_description', 'Explore Rova’s 4-module B2B lead generation suite: 5M+ ICP intelligence, 30-day outbound cadence, human-polished social & ads, and AEO/GEO/SEO.')
+@section('meta_keywords', 'Rova solution suite, B2B prospect intelligence, outbound email, social ads, AEO GEO SEO')
+@push('schema')
+<script type="application/ld+json">
+{
+  "@@context": "https://schema.org",
+  "@@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@@type": "ListItem", "position": 1, "name": "Home", "item": "{{ route('home') }}" },
+    { "@@type": "ListItem", "position": 2, "name": "Solution", "item": "{{ url()->current() }}" }
+  ]
+}
+</script>
+@endpush
+
 @section('content')
 <main id="top" class="flex-1">
+  @include('partials.breadcrumbs', ['current' => 'Solution'])
 
       <!-- Solution Hero -->
       <section class="py-section-mobile lg:py-section bg-light-surface border-b border-light-outline-variant">

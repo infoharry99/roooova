@@ -3,9 +3,69 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="icon" type="image/svg+xml" href="{{ asset('assets/favicon.svg') }}">
   <title>@yield('title', 'Rova — AI + Human Lead Generation Engine')</title>
+  <meta name="description" content="@yield('meta_description', 'Rova turns your company profile into a 3-track B2B lead generation engine—extracting decision-makers from 5M+ records while senior strategists craft every message, post, and AEO/GEO/SEO page.')">
+  <meta name="keywords" content="@yield('meta_keywords', 'Rova, B2B lead generation, AI lead generation, 5M prospect database, AEO, GEO, SEO, SXO, outbound email cadence, SME lead generation UK')">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="@yield('canonical', url()->current())">
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="{{ route('llms.txt') }}">
   <meta name="csrf-token" content="{{ csrf_token() }}">
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="@yield('og_type', 'website')">
+  <meta property="og:site_name" content="Rova">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="@yield('title', 'Rova — AI + Human Lead Generation Engine')">
+  <meta property="og:description" content="@yield('meta_description', 'Rova turns your company profile into a 3-track B2B lead generation engine—extracting decision-makers from 5M+ records while senior strategists craft every message, post, and AEO/GEO/SEO page.')">
+  <meta property="og:url" content="@yield('canonical', url()->current())">
+  <meta property="og:image" content="{{ asset('assets/hero-dashboard.png') }}">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="@yield('title', 'Rova — AI + Human Lead Generation Engine')">
+  <meta name="twitter:description" content="@yield('meta_description', 'AI does the heavy lifting. Human craftsmanship brings the result. 5M+ B2B records + 3-Track Lead Engine.')">
+  <meta name="twitter:image" content="{{ asset('assets/hero-dashboard.png') }}">
+
+  <!-- Global Organization & WebSite JSON-LD (GEO / AIO) -->
+  <script type="application/ld+json">
+    {
+      "@@context": "https://schema.org",
+      "@@graph": [
+        {
+          "@@type": "ProfessionalService",
+          "@@id": "{{ url('/') }}#organization",
+          "name": "Rova",
+          "alternateName": "Rova AI + Human Lead Generation Engine",
+          "url": "{{ url('/') }}",
+          "logo": "{{ asset('assets/favicon.svg') }}",
+          "image": "{{ asset('assets/hero-dashboard.png') }}",
+          "telephone": "+44-7879-175585",
+          "email": "sales@thenexteck.com",
+          "description": "AI + Human B2B Lead Generation Engine combining 5M+ prospect intelligence, 30-day outbound email cadences, human-polished social & winner ads, and AEO/GEO/SEO authority.",
+          "areaServed": ["GB", "US", "EU", "Global"],
+          "knowsAbout": [
+            "B2B Lead Generation",
+            "Answer Engine Optimization (AEO)",
+            "Generative Engine Optimization (GEO)",
+            "Search Engine Optimization (SEO)",
+            "Search Experience Optimization (SXO)",
+            "Outbound Email Automation"
+          ]
+        },
+        {
+          "@@type": "WebSite",
+          "@@id": "{{ url('/') }}#website",
+          "url": "{{ url('/') }}",
+          "name": "Rova",
+          "publisher": { "@@id": "{{ url('/') }}#organization" }
+        }
+      ]
+    }
+  </script>
+  @stack('schema')
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};

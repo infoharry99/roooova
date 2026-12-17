@@ -2,8 +2,24 @@
 
 @section('title', 'Case Studies — Rova AI + Human Lead Generation Engine')
 
+@section('meta_description', 'Verified B2B lead generation results from Pearlcon, Hyst, BizConn, and Firmry AI Automation powered by Rova’s AI + human engine.')
+@section('meta_keywords', 'Rova case studies, Pearlcon, Hyst, BizConn, Firmry AI Automation, B2B pipeline results')
+@push('schema')
+<script type="application/ld+json">
+{
+  "@@context": "https://schema.org",
+  "@@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@@type": "ListItem", "position": 1, "name": "Home", "item": "{{ route('home') }}" },
+    { "@@type": "ListItem", "position": 2, "name": "Case Study", "item": "{{ url()->current() }}" }
+  ]
+}
+</script>
+@endpush
+
 @section('content')
 <main id="top" class="flex-1">
+  @include('partials.breadcrumbs', ['current' => 'Case Study'])
 
       <!-- Case Study Hero -->
       <section class="py-section-mobile lg:py-section bg-light-surface border-b border-light-outline-variant">

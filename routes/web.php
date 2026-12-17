@@ -6,6 +6,7 @@ use App\Http\Controllers\BookingController;
 use App\Http\Controllers\ChatbotController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\SeoController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
@@ -18,6 +19,11 @@ Route::get('/case-study', [PageController::class, 'caseStudy'])->name('case-stud
 Route::get('/benefits', [PageController::class, 'benefits'])->name('benefits');
 Route::get('/pricing', [PageController::class, 'pricing'])->name('pricing');
 Route::get('/contact', [PageController::class, 'contact'])->name('contact');
+
+// SEO, Sitemap & LLM Discovery Routes
+Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
+Route::get('/llms.txt', [SeoController::class, 'llms'])->name('llms.txt');
+Route::get('/llms-full.txt', [SeoController::class, 'llmsFull'])->name('llms-full.txt');
 
 // Public Lead & Booking Endpoints
 Route::post('/contact', [ContactController::class, 'submit'])->name('contact.submit');

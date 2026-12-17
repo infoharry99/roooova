@@ -173,4 +173,35 @@ class RovaRoutesTest extends TestCase
             ->assertStatus(200);
         $this->assertStringContainsString($slot->label, (string) $slotRes->json('reply'));
     }
+
+    public function test_seo_sitemap_llms_and_structured_data_render_properly(): void
+    {
+        $this->get('/')
+            ->assertStatus(200)
+            ->assertSee('<link rel="canonical"', false)
+            ->assertSee('application/ld+json', false)
+            ->assertSee('FAQPage', false)
+            ->assertSee('llms.txt', false);
+
+        $this->get('/pricing')
+            ->assertStatus(200)
+            ->assertSee('OfferCatalog', false)
+            ->assertSee('BreadcrumbList', false);
+
+        $this->get('/sitemap.xml')
+            ->assertStatus(200)
+            ->assertHeader('Content-Type', 'application/xml; charset=utf-8')
+            ->assertSee('<urlset', false)
+            ->assertSee('/pricing', false);
+
+        $this->get('/llms.txt')
+            ->assertStatus(200)
+            ->assertHeader('Content-Type', 'text/plain; charset=utf-8')
+            ->assertSee('Rova — AI + Human Lead Generation Engine');
+
+        $this->get('/llms-full.txt')
+            ->assertStatus(200)
+            ->assertHeader('Content-Type', 'text/plain; charset=utf-8')
+            ->assertSee('Silver Package');
+    }
 }
