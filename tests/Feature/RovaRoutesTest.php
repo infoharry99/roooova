@@ -145,4 +145,14 @@ class RovaRoutesTest extends TestCase
             'admin_notes' => 'Strong ICP fit',
         ]);
     }
+
+    public function test_migrate_route_requires_valid_key_and_runs_migrations(): void
+    {
+        $this->get('/migrate')->assertStatus(403);
+        $this->get('/migrate?key=wrong-key')->assertStatus(403);
+
+        $this->get('/migrate?key=rova-migrate-2026')
+            ->assertStatus(200)
+            ->assertJson(['ok' => true]);
+    }
 }

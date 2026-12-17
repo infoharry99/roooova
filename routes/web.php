@@ -5,6 +5,8 @@ use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\PageController;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
 
 // Public Website Routes
@@ -39,3 +41,28 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::patch('/slots/{slot}/release', [AdminController::class, 'releaseSlot'])->name('slots.release');
     Route::delete('/slots/{slot}', [AdminController::class, 'destroySlot'])->name('slots.destroy');
 });
+
+// Shared-hosting migration & seed helper (protected by APP_MIGRATE_KEY)
+Route::get('/migrate', function (Request $request) {
+    $expectedKey = (string) env('APP_MIGRATE_KEY', 'rova-migrate-2026');
+    $providedKey = (string) $request->query('key', '');
+
+    if ($expectedKey === '' || !hash_equals($expectedKey, $providedKey)) {
+        abort(403, 'Invalid migration key.');
+    }
+
+    Artisan::call('migrate', ['--force' => true]);
+    $migrateOutput = Artisan::output();
+
+    $seedOutput = null;
+    if ($request->boolean('seed', true)) {
+        Artisan::call('db:seed', ['--force' => true]);
+        $seedOutput = Artisan::output();
+    }
+
+    return response()->json([
+        'ok' => true,
+        'migrate' => trim($migrateOutput),
+        'seed' => $seedOutput ? trim($seedOutput) : null,
+    ]);
+})->name('system.migrate');
