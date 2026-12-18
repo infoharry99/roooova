@@ -15,6 +15,25 @@
   ]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@@context": "https://schema.org",
+  "@@type": "Service",
+  "name": "Rova 4-Module AI + Human Lead Generation Suite",
+  "provider": { "@@id": "{{ url('/') }}#organization" },
+  "serviceType": "B2B Lead Generation & Appointment Setting",
+  "hasOfferCatalog": {
+    "@@type": "OfferCatalog",
+    "name": "Rova Solution Modules",
+    "itemListElement": [
+      { "@@type": "Offer", "itemOffered": { "@@type": "Service", "name": "5M+ B2B Prospect Intelligence" } },
+      { "@@type": "Offer", "itemOffered": { "@@type": "Service", "name": "Track 1: CTA Landing Page & 30-Day Email Cadence" } },
+      { "@@type": "Offer", "itemOffered": { "@@type": "Service", "name": "Track 2: Human-Polished Social & Winner Ads" } },
+      { "@@type": "Offer", "itemOffered": { "@@type": "Service", "name": "Track 3: AEO, GEO & SEO Authority" } }
+    ]
+  }
+}
+</script>
 @endpush
 
 @section('content')

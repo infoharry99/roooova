@@ -26,6 +26,7 @@ Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
 Route::get('/contact', [PageController::class, 'contact'])->name('contact');
 
 // SEO, Sitemap & LLM Discovery Routes
+Route::get('/robots.txt', [SeoController::class, 'robots'])->name('robots');
 Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
 Route::get('/llms.txt', [SeoController::class, 'llms'])->name('llms.txt');
 Route::get('/llms-full.txt', [SeoController::class, 'llmsFull'])->name('llms-full.txt');

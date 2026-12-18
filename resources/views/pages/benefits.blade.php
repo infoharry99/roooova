@@ -15,6 +15,30 @@
   ]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@@context": "https://schema.org",
+  "@@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@@type": "Question",
+      "name": "How does Rova protect SME brand reputation from AI spam?",
+      "acceptedAnswer": {
+        "@@type": "Answer",
+        "text": "AI handles 5M+ data extraction and drafting, while human craftsmen polish 100% of social posts, landing pages, and outreach sequences before anything is sent."
+      }
+    },
+    {
+      "@@type": "Question",
+      "name": "How does Rova reduce wasted paid ad spend?",
+      "acceptedAnswer": {
+        "@@type": "Answer",
+        "text": "In Track 2, Rova tests organic social content first on Instagram, TikTok, and LinkedIn, and only boosts posts that already resonate organically."
+      }
+    }
+  ]
+}
+</script>
 @endpush
 
 @section('content')

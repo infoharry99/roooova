@@ -21,9 +21,33 @@
   "@@type": "OfferCatalog",
   "name": "Rova Monthly Lead Generation Packages (40% New Year Discount)",
   "itemListElement": [
-    { "@@type": "Offer", "name": "Silver Package", "price": "299", "priceCurrency": "GBP", "description": "1,000 verified contacts + 100 business mobile numbers, 4-axis ICP extraction, Tracks 1-3 + Appointment Booking." },
-    { "@@type": "Offer", "name": "Gold Package", "price": "479", "priceCurrency": "GBP", "description": "3,000 verified contacts + 200 business mobile numbers, priority human polish & weekly loop optimization." },
-    { "@@type": "Offer", "name": "Platinum Package", "price": "779", "priceCurrency": "GBP", "description": "5,000 verified contacts + 300 business mobile numbers, dedicated strategist & full AEO/GEO/SEO authority." }
+    {
+      "@@type": "Offer",
+      "name": "Silver Package",
+      "price": "299",
+      "priceCurrency": "GBP",
+      "availability": "https://schema.org/InStock",
+      "priceValidUntil": "2027-01-01",
+      "description": "1,000 verified contacts + 100 business mobile numbers, 4-axis ICP extraction, Tracks 1-3 + Appointment Booking."
+    },
+    {
+      "@@type": "Offer",
+      "name": "Gold Package",
+      "price": "479",
+      "priceCurrency": "GBP",
+      "availability": "https://schema.org/InStock",
+      "priceValidUntil": "2027-01-01",
+      "description": "3,000 verified contacts + 200 business mobile numbers, priority human polish & weekly loop optimization."
+    },
+    {
+      "@@type": "Offer",
+      "name": "Platinum Package",
+      "price": "779",
+      "priceCurrency": "GBP",
+      "availability": "https://schema.org/InStock",
+      "priceValidUntil": "2027-01-01",
+      "description": "5,000 verified contacts + 300 business mobile numbers, dedicated strategist & full AEO/GEO/SEO authority."
+    }
   ]
 }
 </script>

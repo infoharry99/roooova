@@ -1,8 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#781F00">
+  <meta name="author" content="Rova">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="icon" type="image/svg+xml" href="{{ asset('assets/favicon.svg') }}">
@@ -10,8 +12,12 @@
   <meta name="description" content="@yield('meta_description', 'Rova turns your company profile into a 3-track B2B lead generation engine—extracting decision-makers from 5M+ records while senior strategists craft every message, post, and AEO/GEO/SEO page.')">
   <meta name="keywords" content="@yield('meta_keywords', 'Rova, B2B lead generation, AI lead generation, 5M prospect database, AEO, GEO, SEO, SXO, outbound email cadence, SME lead generation UK')">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="bingbot" content="index, follow">
   <link rel="canonical" href="@yield('canonical', url()->current())">
+  <link rel="alternate" hreflang="en-gb" href="@yield('canonical', url()->current())">
+  <link rel="alternate" hreflang="x-default" href="@yield('canonical', url()->current())">
   <link rel="alternate" type="text/plain" title="LLMs.txt" href="{{ route('llms.txt') }}">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="{{ route('sitemap') }}">
   <meta name="csrf-token" content="{{ csrf_token() }}">
 
   <!-- Open Graph / Social Meta -->
@@ -21,13 +27,14 @@
   <meta property="og:title" content="@yield('title', 'Rova — AI + Human Lead Generation Engine')">
   <meta property="og:description" content="@yield('meta_description', 'Rova turns your company profile into a 3-track B2B lead generation engine—extracting decision-makers from 5M+ records while senior strategists craft every message, post, and AEO/GEO/SEO page.')">
   <meta property="og:url" content="@yield('canonical', url()->current())">
-  <meta property="og:image" content="{{ asset('assets/hero-dashboard.png') }}">
+  <meta property="og:image" content="@yield('og_image', asset('assets/hero-dashboard.png'))">
+  <meta property="og:image:alt" content="Rova AI + Human Lead Generation Engine">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="@yield('title', 'Rova — AI + Human Lead Generation Engine')">
   <meta name="twitter:description" content="@yield('meta_description', 'AI does the heavy lifting. Human craftsmanship brings the result. 5M+ B2B records + 3-Track Lead Engine.')">
-  <meta name="twitter:image" content="{{ asset('assets/hero-dashboard.png') }}">
+  <meta name="twitter:image" content="@yield('og_image', asset('assets/hero-dashboard.png'))">
 
   <!-- Global Organization & WebSite JSON-LD (GEO / AIO) -->
   <script type="application/ld+json">
@@ -44,6 +51,18 @@
           "image": "{{ asset('assets/hero-dashboard.png') }}",
           "telephone": "+44-7879-175585",
           "email": "sales@thenexteck.com",
+          "priceRange": "£299 - £779/month",
+          "sameAs": [
+            "https://wa.me/447879175585"
+          ],
+          "contactPoint": {
+            "@@type": "ContactPoint",
+            "telephone": "+44-7879-175585",
+            "email": "sales@thenexteck.com",
+            "contactType": "sales",
+            "areaServed": ["GB", "US", "EU"],
+            "availableLanguage": ["English"]
+          },
           "description": "AI + Human B2B Lead Generation Engine combining 5M+ prospect intelligence, 30-day outbound email cadences, human-polished social & winner ads, and AEO/GEO/SEO authority.",
           "areaServed": ["GB", "US", "EU", "Global"],
           "knowsAbout": [
@@ -60,6 +79,7 @@
           "@@id": "{{ url('/') }}#website",
           "url": "{{ url('/') }}",
           "name": "Rova",
+          "inLanguage": "en-GB",
           "publisher": { "@@id": "{{ url('/') }}#organization" }
         }
       ]

@@ -184,19 +184,38 @@ class RovaRoutesTest extends TestCase
         $this->get('/')
             ->assertStatus(200)
             ->assertSee('<link rel="canonical"', false)
+            ->assertSee('hreflang="en-gb"', false)
+            ->assertSee('name="bingbot"', false)
             ->assertSee('application/ld+json', false)
+            ->assertSee('ContactPoint', false)
             ->assertSee('FAQPage', false)
             ->assertSee('llms.txt', false);
 
         $this->get('/pricing')
             ->assertStatus(200)
             ->assertSee('OfferCatalog', false)
+            ->assertSee('priceValidUntil', false)
             ->assertSee('BreadcrumbList', false);
+
+        $this->get('/solution')->assertStatus(200)->assertSee('Service', false);
+        $this->get('/case-study')->assertStatus(200)->assertSee('Review', false);
+        $this->get('/benefits')->assertStatus(200)->assertSee('FAQPage', false);
+        $this->get('/contact')->assertStatus(200)->assertSee('ContactPage', false);
+
+        $this->get('/robots.txt')
+            ->assertStatus(200)
+            ->assertSee('OAI-SearchBot')
+            ->assertSee('PerplexityBot')
+            ->assertSee('ClaudeBot')
+            ->assertSee('Google-Extended')
+            ->assertSee('Bingbot')
+            ->assertSee('Sitemap: http');
 
         $this->get('/sitemap.xml')
             ->assertStatus(200)
             ->assertHeader('Content-Type', 'application/xml; charset=utf-8')
             ->assertSee('<urlset', false)
+            ->assertSee('xmlns:image', false)
             ->assertSee('/pricing', false);
 
         $this->get('/llms.txt')

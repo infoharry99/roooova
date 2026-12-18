@@ -7,32 +7,89 @@ use Illuminate\Http\Response;
 
 class SeoController extends Controller
 {
+    public function robots(): Response
+    {
+        $sitemapUrl = route('sitemap');
+        $llmsUrl = route('llms.txt');
+
+        $content = <<<TXT
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /migrate
+Disallow: /ai-chat
+Disallow: /book-call
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: {$sitemapUrl}
+# LLMs.txt: {$llmsUrl}
+TXT;
+
+        return response($content, 200, [
+            'Content-Type' => 'text/plain; charset=utf-8',
+        ]);
+    }
+
     public function sitemap(): Response
     {
         $now = now()->toAtomString();
         $urls = [
-            ['loc' => route('home'), 'priority' => '1.0', 'changefreq' => 'weekly'],
-            ['loc' => route('how-it-works'), 'priority' => '0.9', 'changefreq' => 'weekly'],
-            ['loc' => route('solution'), 'priority' => '0.9', 'changefreq' => 'weekly'],
-            ['loc' => route('pricing'), 'priority' => '0.9', 'changefreq' => 'weekly'],
-            ['loc' => route('blog.index'), 'priority' => '0.9', 'changefreq' => 'weekly'],
-            ['loc' => route('case-study'), 'priority' => '0.8', 'changefreq' => 'monthly'],
-            ['loc' => route('benefits'), 'priority' => '0.8', 'changefreq' => 'monthly'],
-            ['loc' => route('contact'), 'priority' => '0.8', 'changefreq' => 'monthly'],
-            ['loc' => route('llms.txt'), 'priority' => '0.5', 'changefreq' => 'weekly'],
+            ['loc' => route('home'), 'lastmod' => $now, 'priority' => '1.0', 'changefreq' => 'weekly', 'image' => asset('assets/hero-dashboard.png'), 'image_title' => 'Rova AI + Human Lead Generation Engine'],
+            ['loc' => route('how-it-works'), 'lastmod' => $now, 'priority' => '0.9', 'changefreq' => 'weekly'],
+            ['loc' => route('solution'), 'lastmod' => $now, 'priority' => '0.9', 'changefreq' => 'weekly'],
+            ['loc' => route('pricing'), 'lastmod' => $now, 'priority' => '0.9', 'changefreq' => 'weekly'],
+            ['loc' => route('blog.index'), 'lastmod' => $now, 'priority' => '0.9', 'changefreq' => 'weekly'],
+            ['loc' => route('case-study'), 'lastmod' => $now, 'priority' => '0.8', 'changefreq' => 'monthly'],
+            ['loc' => route('benefits'), 'lastmod' => $now, 'priority' => '0.8', 'changefreq' => 'monthly'],
+            ['loc' => route('contact'), 'lastmod' => $now, 'priority' => '0.8', 'changefreq' => 'monthly'],
         ];
 
         if (\Illuminate\Support\Facades\Schema::hasTable('blogs')) {
-            foreach (Blog::published()->get(['slug', 'updated_at']) as $blog) {
-                $urls[] = [
+            foreach (Blog::published()->get(['slug', 'title', 'image_path', 'updated_at']) as $blog) {
+                $entry = [
                     'loc' => route('blog.show', $blog->slug),
+                    'lastmod' => $blog->updated_at?->toAtomString() ?? $now,
                     'priority' => '0.7',
                     'changefreq' => 'monthly',
                 ];
+                if ($blog->image_path) {
+                    $entry['image'] = asset($blog->image_path);
+                    $entry['image_title'] = $blog->title;
+                }
+                $urls[] = $entry;
             }
         }
 
-        $xml = view('seo.sitemap', compact('urls', 'now'))->render();
+        $xml = view('seo.sitemap', compact('urls'))->render();
 
         return response($xml, 200, [
             'Content-Type' => 'application/xml; charset=utf-8',

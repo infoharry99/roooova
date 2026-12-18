@@ -15,6 +15,15 @@
   ]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@@context": "https://schema.org",
+  "@@type": "ContactPage",
+  "name": "Contact Rova Senior AI + Human Strategists",
+  "url": "{{ url()->current() }}",
+  "mainEntity": { "@@id": "{{ url('/') }}#organization" }
+}
+</script>
 @endpush
 
 @section('content')

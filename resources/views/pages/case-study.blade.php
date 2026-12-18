@@ -15,6 +15,29 @@
   ]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@@context": "https://schema.org",
+  "@@type": "ItemList",
+  "name": "Rova Verified Client Case Studies",
+  "itemListElement": [
+    {
+      "@@type": "Review",
+      "position": 1,
+      "author": { "@@type": "Person", "name": "Prince Wani", "jobTitle": "Director, Pearlcon" },
+      "itemReviewed": { "@@id": "{{ url('/') }}#organization" },
+      "reviewBody": "Rova's combination of targeted 5M data extraction and human-refined outreach gave Pearlcon a steady stream of qualified executive conversations without adding internal sales headcount."
+    },
+    {
+      "@@type": "Review",
+      "position": 2,
+      "author": { "@@type": "Person", "name": "Tarun", "jobTitle": "Offshore Tech Lead, Hyst" },
+      "itemReviewed": { "@@id": "{{ url('/') }}#organization" },
+      "reviewBody": "Having AI run the 3, 7, 15, and 30-day follow-ups while human specialists polish our social and landing messaging transformed how Hyst converts technical buyers."
+    }
+  ]
+}
+</script>
 @endpush
 
 @section('content')
