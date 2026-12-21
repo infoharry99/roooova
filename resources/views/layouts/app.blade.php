@@ -27,15 +27,18 @@
   <meta property="og:title" content="@yield('title', 'Rova — AI + Human Lead Generation Engine')">
   <meta property="og:description" content="@yield('meta_description', 'Rova turns your company profile into a 3-track B2B lead generation engine—extracting decision-makers from 5M+ records while senior strategists craft every message, post, and AEO/GEO/SEO page.')">
   <meta property="og:url" content="@yield('canonical', url()->current())">
-  <meta property="og:image" content="@yield('og_image', asset('assets/og-share.jpg'))">
+  <meta property="og:image" content="@yield('og_image', asset('assets/og-share.jpg?v=2'))">
+  <meta property="og:image:secure_url" content="@yield('og_image', asset('assets/og-share.jpg?v=2'))">
   <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="1024">
   <meta property="og:image:alt" content="Rova — AI Scale. Human Precision. Hybrid Lead Generation Engine">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="@yield('title', 'Rova — AI + Human Lead Generation Engine')">
   <meta name="twitter:description" content="@yield('meta_description', 'AI does the heavy lifting. Human craftsmanship brings the result. 5M+ B2B records + 3-Track Lead Engine.')">
-  <meta name="twitter:image" content="@yield('og_image', asset('assets/og-share.jpg'))">
+  <meta name="twitter:image" content="@yield('og_image', asset('assets/og-share.jpg?v=2'))">
   <meta name="twitter:image:alt" content="Rova — AI Scale. Human Precision. Hybrid Lead Generation Engine">
 
   <!-- Global Organization & WebSite JSON-LD (GEO / AIO) -->

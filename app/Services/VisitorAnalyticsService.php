@@ -96,6 +96,11 @@ class VisitorAnalyticsService
             return true;
         }
 
+        $ua = (string) $request->userAgent();
+        if (preg_match('/(WhatsApp|facebookexternalhit|Twitterbot|LinkedInBot|Slackbot|TelegramBot|Discordbot)/i', $ua)) {
+            return true;
+        }
+
         return false;
     }
 
