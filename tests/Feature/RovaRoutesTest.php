@@ -189,6 +189,7 @@ class RovaRoutesTest extends TestCase
             ->assertSee('application/ld+json', false)
             ->assertSee('ContactPoint', false)
             ->assertSee('FAQPage', false)
+            ->assertSee('og-share.jpg', false)
             ->assertSee('llms.txt', false);
 
         $this->get('/pricing')
